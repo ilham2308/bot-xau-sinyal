@@ -13,17 +13,19 @@
       border-bottom: 1px solid #2a2e39; width: 100%;
     }
     .header-left, .header-right { display: flex; align-items: center; gap: 5px; }
-    .app-title { font-size: 11px; font-weight: bold; color: #d1d4dc; letter-spacing: 0.3px; }
     button {
       background: #2a2e39; color: #d1d4dc; border: 1px solid #363a45;
       padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold;
       cursor: pointer; white-space: nowrap;
     }
     button.tool-on { background: #f57c00; color: #ffffff; border-color: #f57c00; }
-    .tf-tag {
-      font-size: 9.5px; font-weight: bold; color: #29b6f6;
-      background: rgba(41, 182, 246, 0.12); border: 1px solid rgba(41, 182, 246, 0.4);
-      padding: 2px 6px; border-radius: 3px;
+    .btn-home {
+      background: #2962ff; color: #ffffff; border: 1px solid #2962ff;
+      padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-home.inactive {
+      background: #2a2e39; color: #d1d4dc; border-color: #363a45;
     }
     @keyframes blinkBuy { 0%, 100% { background: #00c853; color: #000; box-shadow: 0 0 8px #00c853; } 50% { background: #1b5e20; color: #fff; box-shadow: none; } }
     @keyframes blinkSell { 0%, 100% { background: #ff1744; color: #fff; box-shadow: 0 0 8px #ff1744; } 50% { background: #7f0000; color: #ffcdd2; box-shadow: none; } }
@@ -90,8 +92,7 @@
 <body>
   <div class="header">
     <div class="header-left">
-      <span class="app-title">KORELASI</span>
-      <span class="tf-tag">M15</span>
+      <button id="btn-home" class="btn-home" onclick="closeExtra()">CHART M15</button>
     </div>
     <div class="header-right">
       <button id="btn-news" onclick="openExtra('news')">NEWS</button>
@@ -280,6 +281,7 @@
     function closeExtra() {
       activeExtra = null;
       const panel = document.getElementById('panel-extra');
+      document.getElementById('btn-home').classList.remove('inactive');
       document.getElementById('btn-news').classList.remove('tool-on');
       document.getElementById('btn-pwr').classList.remove('tool-on');
       panel.classList.remove('pwr-grid');
@@ -292,6 +294,7 @@
       if (activeExtra === type) { closeExtra(); return; }
       activeExtra = type;
       const panel = document.getElementById('panel-extra');
+      document.getElementById('btn-home').classList.add('inactive');
       document.getElementById('btn-news').classList.toggle('tool-on', type === 'news');
       document.getElementById('btn-pwr').classList.toggle('tool-on', type === 'pwr');
       document.getElementById('main-charts').style.display = 'none';
