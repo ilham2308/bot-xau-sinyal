@@ -55,12 +55,35 @@
       gap: 2px; width: 100%; height: calc(100% - 70px); background: #2a2e39;
     }
     .chart-box { position: relative; width: 100%; height: 100%; background: #131722; overflow: hidden; }
+    
+    /* Label Bisa Diklik untuk Zoom */
     .chart-label {
       position: absolute; top: 4px; left: 6px; z-index: 10;
-      background: rgba(19, 23, 34, 0.85); color: #ffffff;
-      border: 1px solid #363a45; padding: 2px 6px; border-radius: 3px;
-      font-size: 9.5px; font-weight: bold; pointer-events: none;
+      background: rgba(19, 23, 34, 0.9); color: #ffffff;
+      border: 1px solid #434651; padding: 3px 7px; border-radius: 4px;
+      font-size: 9.5px; font-weight: bold; cursor: pointer;
+      display: flex; align-items: center; gap: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
     }
+    .chart-label:active { transform: scale(0.95); }
+
+    /* Mode Zoom 1 Chart Layar Penuh */
+    .grid-container.zoom-mode {
+      display: block;
+    }
+    .grid-container.zoom-mode .chart-box {
+      display: none;
+    }
+    .grid-container.zoom-mode .chart-box.zoomed {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .grid-container.zoom-mode .chart-box.zoomed .chart-label {
+      border-color: #2962ff;
+      background: #1e222d;
+    }
+
     #panel-extra { display: none; width: 100%; height: calc(100% - 70px); background: #131722; overflow-y: auto; }
     #panel-extra.pwr-grid {
       display: grid; grid-template-columns: 1fr 1fr;
@@ -123,20 +146,20 @@
 
   <!-- Baris Atas: XAUUSD & USOIL | Baris Bawah: DXY & 10Y (IEF) Sejajar -->
   <div id="main-charts" class="grid-container">
-    <div class="chart-box">
-      <span class="chart-label" style="color:#ffd54f;">XAUUSD</span>
+    <div id="box-xau" class="chart-box">
+      <span class="chart-label" style="color:#ffd54f;" onclick="toggleZoom('box-xau', this, 'XAUUSD')">XAUUSD ⤢</span>
       <iframe id="tv-xau"></iframe>
     </div>
-    <div class="chart-box">
-      <span class="chart-label" style="color:#ff8a65;">USOIL</span>
+    <div id="box-oil" class="chart-box">
+      <span class="chart-label" style="color:#ff8a65;" onclick="toggleZoom('box-oil', this, 'USOIL')">USOIL ⤢</span>
       <iframe id="tv-oil"></iframe>
     </div>
-    <div class="chart-box">
-      <span class="chart-label" style="color:#4fc3f7;">DXY</span>
+    <div id="box-dxy" class="chart-box">
+      <span class="chart-label" style="color:#4fc3f7;" onclick="toggleZoom('box-dxy', this, 'DXY')">DXY ⤢</span>
       <iframe id="tv-dxy"></iframe>
     </div>
-    <div class="chart-box">
-      <span class="chart-label" style="color:#81c784;">10Y (IEF)</span>
+    <div id="box-ief" class="chart-box">
+      <span class="chart-label" style="color:#81c784;" onclick="toggleZoom('box-ief', this, '10Y (IEF)')">10Y (IEF) ⤢</span>
       <iframe id="tv-ief"></iframe>
     </div>
   </div>
@@ -145,6 +168,37 @@
 
   <script>
     let activeExtra = null;
+    let zoomedBoxId = null;
+
+    function resetZoom() {
+      zoomedBoxId = null;
+      const container = document.getElementById('main-charts');
+      container.classList.remove('zoom-mode');
+      document.querySelectorAll('.chart-box').forEach(b => b.classList.remove('zoomed'));
+      const labels = {
+        'box-xau': 'XAUUSD ⤢',
+        'box-oil': 'USOIL ⤢',
+        'box-dxy': 'DXY ⤢',
+        'box-ief': '10Y (IEF) ⤢'
+      };
+      Object.keys(labels).forEach(id => {
+        const lbl = document.querySelector('#' + id + ' .chart-label');
+        if (lbl) lbl.innerText = labels[id];
+      });
+    }
+
+    function toggleZoom(boxId, labelEl, pairName) {
+      const container = document.getElementById('main-charts');
+      if (zoomedBoxId === boxId) {
+        resetZoom();
+      } else {
+        resetZoom();
+        zoomedBoxId = boxId;
+        container.classList.add('zoom-mode');
+        document.getElementById(boxId).classList.add('zoomed');
+        labelEl.innerText = pairName + ' ✕ (4 Grid)';
+      }
+    }
 
     function updateClockAndSession() {
       const now = new Date();
@@ -303,6 +357,7 @@
 
     function closeExtra() {
       activeExtra = null;
+      resetZoom();
       const panel = document.getElementById('panel-extra');
       document.getElementById('btn-home').classList.remove('inactive');
       document.getElementById('btn-news').classList.remove('tool-on');
@@ -386,7 +441,9 @@
     }
 
     function loadQuadCharts() {
-      const params = '&interval=15&hidesidetoolbar=1&hidetoptoolbar=1&symboledit=0&saveimage=0&theme=dark&style=1&timezone=Asia%2FJakarta&locale=id';
+      // Menambahkan studies=MAExp@tv-basicstudies (EMA 9) ke dalam chart
+      const studies = encodeURIComponent(JSON.stringify([{ "id": "MAExp@tv-basicstudies", "inputs": { "length": 9 } }]));
+      const params = '&interval=15&hidesidetoolbar=1&hidetoptoolbar=1&symboledit=0&saveimage=0&theme=dark&style=1&timezone=Asia%2FJakarta&locale=id&studies=' + studies;
       document.getElementById('tv-xau').src = baseChart + '?symbol=OANDA%3AXAUUSD' + params;
       document.getElementById('tv-oil').src = baseChart + '?symbol=TVC%3AUSOIL' + params;
       document.getElementById('tv-dxy').src = baseChart + '?symbol=CAPITALCOM%3ADXY' + params;
