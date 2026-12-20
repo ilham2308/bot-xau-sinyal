@@ -12,106 +12,64 @@
       height: 36px; padding: 0 8px; background: #161a25;
       border-bottom: 1px solid #262b38; width: 100%;
     }
-    .header-left, .header-right { display: flex; align-items: center; gap: 5px; }
+    .header-left, .header-right { display: flex; align-items: center; gap: 4px; }
     button {
       background: #232836; color: #c5c9d6; border: 1px solid #32384a;
-      padding: 4px 8px; border-radius: 5px; font-size: 10px; font-weight: 700;
+      padding: 4px 7px; border-radius: 5px; font-size: 9.5px; font-weight: 700;
       cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
     }
     button:active { transform: scale(0.95); }
     button.tool-on { background: #f57c00; color: #ffffff; border-color: #ff9800; box-shadow: 0 0 8px rgba(245, 124, 0, 0.4); }
     .btn-home {
       background: linear-gradient(135deg, #2962ff, #1e4bd8); color: #ffffff; border: 1px solid #3d73ff;
-      padding: 4px 9px; border-radius: 5px; font-size: 10px; font-weight: 700;
+      padding: 4px 8px; border-radius: 5px; font-size: 9.5px; font-weight: 700;
       cursor: pointer; white-space: nowrap; box-shadow: 0 2px 6px rgba(41, 98, 255, 0.35);
     }
     .btn-home.inactive { background: #232836; color: #c5c9d6; border-color: #32384a; box-shadow: none; }
     @keyframes blinkBuy { 0%, 100% { background: #00e676; color: #052212; box-shadow: 0 0 10px rgba(0, 230, 118, 0.8); } 50% { background: #1b5e20; color: #fff; box-shadow: none; } }
     @keyframes blinkSell { 0%, 100% { background: #ff1744; color: #fff; box-shadow: 0 0 10px rgba(255, 23, 68, 0.8); } 50% { background: #7f0000; color: #ffcdd2; box-shadow: none; } }
     #sig-badge {
-      font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 12px;
+      font-size: 9.5px; font-weight: 800; padding: 4px 9px; border-radius: 12px;
       background: #262b38; color: #ffb300; border: 1px solid #4a3f28; cursor: pointer; letter-spacing: 0.4px;
     }
     #sig-badge.sig-buy { animation: blinkBuy 1.1s infinite; border-color: #00e676; }
     #sig-badge.sig-sell { animation: blinkSell 1.1s infinite; border-color: #ff5252; }
-    .sub-bar {
-      display: flex; align-items: center; width: 100%; height: 34px;
-      background: #10131c; border-bottom: 1px solid #262b38; overflow: hidden;
-    }
+    .sub-bar { display: flex; align-items: center; width: 100%; height: 34px; background: #10131c; border-bottom: 1px solid #262b38; overflow: hidden; }
     .ticker-wrap { flex: 1; height: 34px; overflow: hidden; position: relative; }
     #ticker-bar { width: 125%; height: 44px; transform: scale(0.8); transform-origin: top left; }
-    .status-wrap {
-      display: flex; align-items: center; gap: 5px; height: 100%;
-      padding: 0 8px; background: #161a25; border-left: 1px solid #262b38; flex-shrink: 0; z-index: 5;
-    }
-    #session-badge {
-      font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 10px;
-      background: #232836; color: #b2b5be; border: 1px solid #32384a; white-space: nowrap;
-    }
+    .status-wrap { display: flex; align-items: center; gap: 5px; height: 100%; padding: 0 8px; background: #161a25; border-left: 1px solid #262b38; flex-shrink: 0; z-index: 5; }
+    #session-badge { font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 10px; background: #232836; color: #b2b5be; border: 1px solid #32384a; white-space: nowrap; }
     #clock { color: #00e676; font-family: monospace; font-size: 10.5px; font-weight: bold; white-space: nowrap; }
-    .grid-container {
-      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-      gap: 3px; padding: 2px; width: 100%; height: calc(100% - 70px); background: #1d222e;
-    }
-    .chart-box {
-      position: relative; width: 100%; height: 100%; background: #131722;
-      overflow: hidden; border-radius: 4px; border: 1px solid #2a3040; transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
+    .grid-container { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; padding: 2px; width: 100%; height: calc(100% - 70px); background: #1d222e; }
+    .chart-box { position: relative; width: 100%; height: 100%; background: #131722; overflow: hidden; border-radius: 4px; border: 1px solid #2a3040; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
     .chart-box.glow-buy { border: 1.5px solid #00e676 !important; box-shadow: inset 0 0 14px rgba(0, 230, 118, 0.25); }
     .chart-box.glow-sell { border: 1.5px solid #ff1744 !important; box-shadow: inset 0 0 14px rgba(255, 23, 68, 0.28); }
-    .chart-label {
-      position: absolute; top: 5px; left: 6px; z-index: 10;
-      background: rgba(16, 20, 30, 0.88); backdrop-filter: blur(4px);
-      color: #ffffff; border: 1px solid #363c4e; padding: 3px 8px; border-radius: 4px;
-      font-size: 9.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
-    }
+    .chart-label { position: absolute; top: 5px; left: 6px; z-index: 10; background: rgba(16, 20, 30, 0.88); backdrop-filter: blur(4px); color: #ffffff; border: 1px solid #363c4e; padding: 3px 8px; border-radius: 4px; font-size: 9.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .lbl-xau { border-bottom: 2px solid #ffd54f; color: #ffd54f; }
     .lbl-oil { border-bottom: 2px solid #ff8a65; color: #ff8a65; }
     .lbl-dxy { border-bottom: 2px solid #4fc3f7; color: #4fc3f7; }
     .lbl-ief { border-bottom: 2px solid #81c784; color: #81c784; }
-    .chart-label:active { transform: scale(0.95); }
     .grid-container.zoom-mode { display: block; }
     .grid-container.zoom-mode .chart-box { display: none; }
     .grid-container.zoom-mode .chart-box.zoomed { display: block; width: 100%; height: 100%; }
     #panel-extra { display: none; width: 100%; height: calc(100% - 70px); background: #131722; overflow-y: auto; }
     #panel-extra.pwr-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(220px, 1fr); gap: 3px; padding: 2px; background: #1d222e; }
     .pwr-box { width: 100%; height: 100%; position: relative; background: #131722; overflow: hidden; border-radius: 4px; border: 1px solid #2a3040; }
-    .pwr-badge {
-      position: absolute; top: 5px; left: 6px; z-index: 10;
-      background: rgba(22, 26, 37, 0.92); color: #f0b90b; border: 1px solid #363c4e;
-      padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: bold; pointer-events: none;
-    }
-    #chk-modal {
-      display: none; position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
-      width: 92%; max-width: 345px; background: rgba(24, 29, 41, 0.95); backdrop-filter: blur(10px);
-      border: 1px solid #3a4256; border-radius: 10px; padding: 12px; z-index: 999; color: #e0e3eb;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.85); font-size: 11px;
-    }
-    .chk-title { font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .pwr-badge { position: absolute; top: 5px; left: 6px; z-index: 10; background: rgba(22, 26, 37, 0.92); color: #f0b90b; border: 1px solid #363c4e; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: bold; pointer-events: none; }
+    .modal-box { display: none; position: fixed; top: 76px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 360px; max-height: calc(100% - 90px); overflow-y: auto; background: rgba(24, 29, 41, 0.96); backdrop-filter: blur(10px); border: 1px solid #3a4256; border-radius: 10px; padding: 12px; z-index: 999; color: #e0e3eb; box-shadow: 0 12px 32px rgba(0,0,0,0.85); font-size: 11px; }
+    .chk-title { font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a3142; padding-bottom: 6px; }
     .chk-auto { background: #111520; padding: 7px 9px; border-radius: 6px; margin-bottom: 8px; border: 1px solid #282f40; font-size: 10px; line-height: 1.5; }
     .data-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 6px; border-bottom: 1px solid #262c3d; font-size: 10.5px; }
-    
-    /* Grafik Mini Volatilitas M15 */
-    .vol-box {
-      background: #111520; border: 1px solid #282f40; border-radius: 6px;
-      padding: 7px 9px; margin-top: 8px;
-    }
-    .vol-head {
-      display: flex; justify-content: space-between; font-size: 9.5px;
-      color: #9aa0b0; margin-bottom: 6px; font-weight: 600;
-    }
-    .vol-bars {
-      display: flex; align-items: flex-end; gap: 4px; height: 34px;
-      padding-top: 4px; border-bottom: 1px dashed #2a3142;
-    }
-    .v-bar {
-      flex: 1; background: #363e52; border-radius: 2px 2px 0 0;
-      min-height: 4px; transition: height 0.3s ease, background 0.3s ease;
-    }
+    .info-sec { background: #111520; border: 1px solid #282f40; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 10.5px; line-height: 1.5; }
+    .info-sec h4 { color: #29b6f6; font-size: 11px; margin-bottom: 4px; }
+    .info-sec ul { padding-left: 14px; color: #c5c9d6; }
+    .info-sec li { margin-bottom: 4px; }
+    .vol-box { background: #111520; border: 1px solid #282f40; border-radius: 6px; padding: 7px 9px; margin-top: 8px; }
+    .vol-head { display: flex; justify-content: space-between; font-size: 9.5px; color: #9aa0b0; margin-bottom: 6px; font-weight: 600; }
+    .vol-bars { display: flex; align-items: flex-end; gap: 4px; height: 34px; padding-top: 4px; border-bottom: 1px dashed #2a3142; }
+    .v-bar { flex: 1; background: #363e52; border-radius: 2px 2px 0 0; min-height: 4px; transition: height 0.3s ease, background 0.3s ease; }
     .v-bar.high { background: #00e676; box-shadow: 0 0 6px rgba(0, 230, 118, 0.4); }
     .v-bar.med { background: #ffb300; }
-
     .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: #ffb300; }
     .dot-up { background: #00e676; box-shadow: 0 0 6px #00e676; }
     .dot-dn { background: #ff5252; box-shadow: 0 0 6px #ff5252; }
@@ -128,6 +86,7 @@
       <button id="btn-home" class="btn-home" onclick="closeExtra()">CHART M15</button>
     </div>
     <div class="header-right">
+      <button id="btn-info" onclick="toggleInfo()">INFO</button>
       <button id="btn-news" onclick="openExtra('news')">NEWS</button>
       <button id="btn-pwr" onclick="openExtra('pwr')">PWR</button>
       <button id="btn-chk" onclick="toggleChk()">AUTO</button>
@@ -143,7 +102,38 @@
     </div>
   </div>
 
-  <div id="chk-modal">
+  <div id="info-modal" class="modal-box">
+    <div class="chk-title">
+      <span>📖 Panduan Membaca Sinyal M15</span>
+      <span style="cursor:pointer;color:#ff5252;font-size:13px;padding:0 4px;" onclick="toggleInfo()">✕</span>
+    </div>
+    <div class="info-sec">
+      <h4>1. Status Badge & Bingkai XAUUSD</h4>
+      <ul>
+        <li><b style="color:#00e676;">BUY ▲ (Hijau Berkedip):</b> XAU naik + DXY turun + 10Y mendukung di jam ramai. Bingkai chart XAUUSD menyala hijau.</li>
+        <li><b style="color:#ff5252;">SELL ▼ (Merah Berkedip):</b> XAU turun + DXY naik + 10Y mendukung di jam ramai. Bingkai chart XAUUSD menyala merah.</li>
+        <li><b style="color:#ffb300;">SEPI / WAIT:</b> Korelasi belum kompak atau pasar sedang sepi/sideways (rawan fake signal). Tunggu hingga berkedip.</li>
+      </ul>
+    </div>
+    <div class="info-sec">
+      <h4>2. Grafik Batang Volatilitas (Menu AUTO)</h4>
+      <ul>
+        <li><b style="color:#00e676;">Batang Hijau Tinggi (≥ 0.08%):</b> Tenaga pasar kencang (sesi London/NY). Momentum tren sangat valid.</li>
+        <li><b style="color:#ffb300;">Batang Kuning Sedang (0.05–0.07%):</b> Tenaga mulai masuk, siap-siap pantau posisi.</li>
+        <li><b style="color:#9aa0b0;">Batang Abu Pendek (< 0.05%):</b> Pasar tidur/datar, hindari entry.</li>
+      </ul>
+    </div>
+    <div class="info-sec">
+      <h4>3. Konfirmasi 4 Chart & Aturan Entry</h4>
+      <ul>
+        <li><b>DXY & 10Y (Baris Bawah):</b> Harus bergerak berlawanan arah secara jelas terhadap garis EMA 9.</li>
+        <li><b>Zoom Chart:</b> Klik label nama pair (misal <b>XAUUSD ⤢</b>) untuk memperbesar 1 layar penuh.</li>
+        <li><b>Cek NEWS:</b> Hindari entry 15 menit sebelum & sesudah berita merah AS (High Impact).</li>
+      </ul>
+    </div>
+    <button style="width:100%;padding:7px;background:#2962ff;color:#fff;border:none;border-radius:6px;" onclick="toggleInfo()">Mengerti, Tutup Panduan</button>
+  </div>
+  <div id="chk-modal" class="modal-box">
     <div class="chk-title">
       <span>⚡ Auto Korelasi M15 (EMA 9 + Volatilitas)</span>
       <span style="cursor:pointer;color:#ff5252;font-size:13px;padding:0 4px;" onclick="toggleChk()">✕</span>
@@ -153,27 +143,19 @@
     <div class="data-row"><span>2. DXY (Dollar)</span><span id="val-dxy">Memuat...</span></div>
     <div class="data-row"><span>3. 10Y Yield (^TNX)</span><span id="val-tnx">Memuat...</span></div>
     <div class="data-row"><span>4. 10Y ETF (IEF)</span><span id="val-ief">Memuat...</span></div>
-
-    <!-- Grafik Mini Volatilitas 10 Candle M15 -->
     <div class="vol-box">
       <div class="vol-head">
         <span>📊 Grafik Volatilitas XAU (10 Candle M15)</span>
         <span id="vol-status" style="color:#ffb300;">Menunggu...</span>
       </div>
       <div id="vol-chart" class="vol-bars">
-        <div class="v-bar" style="height:20%"></div>
-        <div class="v-bar" style="height:20%"></div>
-        <div class="v-bar" style="height:20%"></div>
-        <div class="v-bar" style="height:20%"></div>
-        <div class="v-bar" style="height:20%"></div>
-        <div class="v-bar" style="height:20%"></div>
-        <div class="v-bar" style="height:20%"></div>
-        <div class="v-bar" style="height:20%"></div>
-        <div class="v-bar" style="height:20%"></div>
-        <div class="v-bar" style="height:20%"></div>
+        <div class="v-bar" style="height:20%"></div><div class="v-bar" style="height:20%"></div>
+        <div class="v-bar" style="height:20%"></div><div class="v-bar" style="height:20%"></div>
+        <div class="v-bar" style="height:20%"></div><div class="v-bar" style="height:20%"></div>
+        <div class="v-bar" style="height:20%"></div><div class="v-bar" style="height:20%"></div>
+        <div class="v-bar" style="height:20%"></div><div class="v-bar" style="height:20%"></div>
       </div>
     </div>
-
     <div id="chk-result">MENGANALISA DATA M15...</div>
     <button style="width:100%;margin-top:8px;padding:7px;background:linear-gradient(135deg,#2962ff,#1e4bd8);color:#fff;border:none;border-radius:6px;" onclick="scanAutoKorelasi()">↻ Refresh Data Sekarang</button>
   </div>
@@ -196,7 +178,6 @@
       <div id="tv-ief" style="width:100%;height:100%;"></div>
     </div>
   </div>
-
   <div id="panel-extra"></div>
   <script>
     let activeExtra = null;
@@ -220,9 +201,8 @@
 
     function toggleZoom(boxId, labelEl, pairName) {
       const container = document.getElementById('main-charts');
-      if (zoomedBoxId === boxId) {
-        resetZoom();
-      } else {
+      if (zoomedBoxId === boxId) { resetZoom(); }
+      else {
         resetZoom();
         zoomedBoxId = boxId;
         container.classList.add('zoom-mode');
@@ -239,14 +219,10 @@
       }).replace(/\./g, ':');
 
       const wibDate = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
-      const day = wibDate.getDay();
-      const hour = wibDate.getHours();
-      const min = wibDate.getMinutes();
-      const sec = wibDate.getSeconds();
+      const day = wibDate.getDay(), hour = wibDate.getHours(), min = wibDate.getMinutes(), sec = wibDate.getSeconds();
       const badge = document.getElementById('session-badge');
+      let sesText = 'ASIA', sesOk = false;
 
-      let sesText = 'ASIA';
-      let sesOk = false;
       if ((day === 6 && hour >= 5) || day === 0 || (day === 1 && hour < 5)) {
         sesText = 'TUTUP'; badge.style.color = '#ff5252'; badge.style.borderColor = '#ff5252';
       } else if (hour >= 19 && hour < 23) {
@@ -264,19 +240,28 @@
       const remSec = 900 - (((min % 15) * 60) + sec);
       const autoEl = document.getElementById('chk-auto-info');
       if (autoEl) {
-        autoEl.innerHTML =
-          (sesOk ? '✅' : '⚠️') + ' Sesi: <b>' + sesText + '</b> (' + (sesOk ? 'Ramai' : 'Sepi') + ') | ' +
-          'Sisa M15: <b>' + Math.floor(remSec / 60) + 'm ' + (remSec % 60) + 's</b>';
+        autoEl.innerHTML = (sesOk ? '✅' : '⚠️') + ' Sesi: <b>' + sesText + '</b> (' + (sesOk ? 'Ramai' : 'Sepi') + ') | Sisa M15: <b>' + Math.floor(remSec / 60) + 'm ' + (remSec % 60) + 's</b>';
       }
     }
     setInterval(updateClockAndSession, 1000);
     updateClockAndSession();
 
     function toggleChk() {
+      document.getElementById('info-modal').style.display = 'none';
+      document.getElementById('btn-info').classList.remove('tool-on');
       const m = document.getElementById('chk-modal');
       const isOpen = m.style.display === 'block';
       m.style.display = isOpen ? 'none' : 'block';
       document.getElementById('btn-chk').classList.toggle('tool-on', !isOpen);
+    }
+
+    function toggleInfo() {
+      document.getElementById('chk-modal').style.display = 'none';
+      document.getElementById('btn-chk').classList.remove('tool-on');
+      const m = document.getElementById('info-modal');
+      const isOpen = m.style.display === 'block';
+      m.style.display = isOpen ? 'none' : 'block';
+      document.getElementById('btn-info').classList.toggle('tool-on', !isOpen);
     }
 
     const dec = (arr) => arr.map(c => String.fromCharCode(c)).join('');
@@ -290,68 +275,45 @@
       const tryFetch = async (sym) => {
         const yahooUrl = yahooBase + sym + '?interval=15m&range=5d';
         let json = null;
-        try {
-          const res1 = await fetch(proxyBase + encodeURIComponent(yahooUrl));
-          if (res1.ok) json = await res1.json();
-        } catch (err) {}
+        try { const res1 = await fetch(proxyBase + encodeURIComponent(yahooUrl)); if (res1.ok) json = await res1.json(); } catch (err) {}
         if (!json || !json.chart || !json.chart.result) {
           const res2 = await fetch(proxyBackup + encodeURIComponent(yahooUrl));
           if (res2.ok) json = await res2.json();
         }
-        const result = json?.chart?.result?.[0];
-        const rawCloses = result?.indicators?.quote?.[0]?.close || [];
-        const closes = rawCloses.filter(v => v !== null && v !== undefined);
+        const closes = (json?.chart?.result?.[0]?.indicators?.quote?.[0]?.close || []).filter(v => v !== null && v !== undefined);
         if (closes.length < 12) throw new Error('Data kurang');
 
         const k = 2 / (9 + 1);
         let ema = closes[0];
         for (let i = 1; i < closes.length; i++) { ema = closes[i] * k + ema * (1 - k); }
 
-        const now = closes[closes.length - 1];
-        const prev = closes[closes.length - 2];
+        const now = closes[closes.length - 1], prev = closes[closes.length - 2];
         const pct = ((now - prev) / prev) * 100;
-
-        // Ambil 10 perubahan candle terakhir untuk grafik batang mini
         const moves = [];
-        for (let j = closes.length - 10; j < closes.length; j++) {
-          moves.push(Math.abs((closes[j] - closes[j - 1]) / closes[j - 1]) * 100);
-        }
+        for (let j = closes.length - 10; j < closes.length; j++) { moves.push(Math.abs((closes[j] - closes[j - 1]) / closes[j - 1]) * 100); }
         const avgVol = moves.slice(-5).reduce((a, b) => a + b, 0) / 5;
 
         let arah = 'NETRAL';
         if (now > ema && now > prev) arah = 'NAIK';
         else if (now < ema && now < prev) arah = 'TURUN';
-
         return { arah, harga: now.toFixed(2), pct: pct.toFixed(2), vol: avgVol, moves };
       };
-      try {
-        return await tryFetch(symbol);
-      } catch (e1) {
-        if (fallbackSymbol) {
-          try { return await tryFetch(fallbackSymbol); } catch (e2) {}
-        }
+      try { return await tryFetch(symbol); }
+      catch (e1) {
+        if (fallbackSymbol) { try { return await tryFetch(fallbackSymbol); } catch (e2) {} }
         return { arah: 'ERROR', harga: '-', pct: '0', vol: 0, moves: [] };
       }
     }
     function renderVal(elId, data) {
       const el = document.getElementById(elId);
-      if (data.arah === 'NAIK') {
-        el.innerHTML = `<span class="tag-up"><span class="dot dot-up"></span>${data.harga} (NAIK ▲ +${data.pct}%)</span>`;
-      } else if (data.arah === 'TURUN') {
-        el.innerHTML = `<span class="tag-dn"><span class="dot dot-dn"></span>${data.harga} (TURUN ▼ ${data.pct}%)</span>`;
-      } else {
-        el.innerHTML = `<span class="tag-nt"><span class="dot"></span>${data.harga} (${data.arah})</span>`;
-      }
+      if (data.arah === 'NAIK') el.innerHTML = `<span class="tag-up"><span class="dot dot-up"></span>${data.harga} (NAIK ▲ +${data.pct}%)</span>`;
+      else if (data.arah === 'TURUN') el.innerHTML = `<span class="tag-dn"><span class="dot dot-dn"></span>${data.harga} (TURUN ▼ ${data.pct}%)</span>`;
+      else el.innerHTML = `<span class="tag-nt"><span class="dot"></span>${data.harga} (${data.arah})</span>`;
     }
 
     function renderVolChart(xauData) {
-      const chartEl = document.getElementById('vol-chart');
-      const statusEl = document.getElementById('vol-status');
-      if (!xauData.moves || xauData.moves.length === 0) {
-        statusEl.innerText = 'Pasar Tutup';
-        statusEl.style.color = '#9aa0b0';
-        return;
-      }
+      const chartEl = document.getElementById('vol-chart'), statusEl = document.getElementById('vol-status');
+      if (!xauData.moves || xauData.moves.length === 0) { statusEl.innerText = 'Pasar Tutup'; statusEl.style.color = '#9aa0b0'; return; }
       const maxMove = Math.max(...xauData.moves, 0.12);
       chartEl.innerHTML = xauData.moves.map(m => {
         const h = Math.min(100, Math.max(12, Math.round((m / maxMove) * 100)));
@@ -359,78 +321,44 @@
         return `<div class="${cls}" style="height:${h}%"></div>`;
       }).join('');
 
-      if (xauData.vol >= 0.08) {
-        statusEl.innerText = `Kencang (${xauData.vol.toFixed(2)}%)`;
-        statusEl.style.color = '#00e676';
-      } else if (xauData.vol >= 0.05) {
-        statusEl.innerText = `Sedang (${xauData.vol.toFixed(2)}%)`;
-        statusEl.style.color = '#ffb300';
-      } else {
-        statusEl.innerText = `Sepi (${xauData.vol.toFixed(2)}%)`;
-        statusEl.style.color = '#ff5252';
-      }
+      if (xauData.vol >= 0.08) { statusEl.innerText = `Kencang (${xauData.vol.toFixed(2)}%)`; statusEl.style.color = '#00e676'; }
+      else if (xauData.vol >= 0.05) { statusEl.innerText = `Sedang (${xauData.vol.toFixed(2)}%)`; statusEl.style.color = '#ffb300'; }
+      else { statusEl.innerText = `Sepi (${xauData.vol.toFixed(2)}%)`; statusEl.style.color = '#ff5252'; }
     }
 
     async function scanAutoKorelasi() {
-      const sig = document.getElementById('sig-badge');
-      const resBox = document.getElementById('chk-result');
-      const xauBox = document.getElementById('box-xau');
-      const xauLbl = document.getElementById('lbl-xau-text');
+      const sig = document.getElementById('sig-badge'), resBox = document.getElementById('chk-result');
+      const xauBox = document.getElementById('box-xau'), xauLbl = document.getElementById('lbl-xau-text');
       resBox.innerText = 'MEMPERBARUI DATA M15...';
 
       const [xau, dxy, tnx, ief] = await Promise.all([
-        fetchM15('GC=F', 'XAUUSD=X'),
-        fetchM15('DX-Y.NYB', 'UUP'),
-        fetchM15('%5ETNX'),
-        fetchM15('IEF')
+        fetchM15('GC=F', 'XAUUSD=X'), fetchM15('DX-Y.NYB', 'UUP'), fetchM15('%5ETNX'), fetchM15('IEF')
       ]);
 
-      renderVal('val-xau', xau);
-      renderVal('val-dxy', dxy);
-      renderVal('val-tnx', tnx);
-      renderVal('val-ief', ief);
+      renderVal('val-xau', xau); renderVal('val-dxy', dxy); renderVal('val-tnx', tnx); renderVal('val-ief', ief);
       renderVolChart(xau);
 
-      if (xau.arah === 'NAIK') {
-        currentXauLabel = `XAUUSD <span style="color:#00e676;">+${xau.pct}%</span>`;
-      } else if (xau.arah === 'TURUN') {
-        currentXauLabel = `XAUUSD <span style="color:#ff5252;">${xau.pct}%</span>`;
-      } else {
-        currentXauLabel = 'XAUUSD';
-      }
-      if (xauLbl) {
-        xauLbl.innerHTML = (zoomedBoxId === 'box-xau') ? `${currentXauLabel} ✕ (4 Grid)` : `${currentXauLabel} ⤢`;
-      }
+      if (xau.arah === 'NAIK') currentXauLabel = `XAUUSD <span style="color:#00e676;">+${xau.pct}%</span>`;
+      else if (xau.arah === 'TURUN') currentXauLabel = `XAUUSD <span style="color:#ff5252;">${xau.pct}%</span>`;
+      else currentXauLabel = 'XAUUSD';
+      if (xauLbl) xauLbl.innerHTML = (zoomedBoxId === 'box-xau') ? `${currentXauLabel} ✕ (4 Grid)` : `${currentXauLabel} ⤢`;
 
       sig.className = '';
       xauBox.classList.remove('glow-buy', 'glow-sell');
 
-      const buyOk = xau.arah === 'NAIK' && dxy.arah === 'TURUN' &&
-                    ['TURUN', 'NETRAL'].includes(tnx.arah) &&
-                    ['NAIK', 'NETRAL'].includes(ief.arah) &&
-                    (tnx.arah === 'TURUN' || ief.arah === 'NAIK');
-
-      const sellOk = xau.arah === 'TURUN' && dxy.arah === 'NAIK' &&
-                     ['NAIK', 'NETRAL'].includes(tnx.arah) &&
-                     ['TURUN', 'NETRAL'].includes(ief.arah) &&
-                     (tnx.arah === 'NAIK' || ief.arah === 'TURUN');
-
-      const lowVolatility = xau.vol < 0.05;
-      const marketQuiet = !isMarketBusy || lowVolatility;
+      const buyOk = xau.arah === 'NAIK' && dxy.arah === 'TURUN' && ['TURUN', 'NETRAL'].includes(tnx.arah) && ['NAIK', 'NETRAL'].includes(ief.arah) && (tnx.arah === 'TURUN' || ief.arah === 'NAIK');
+      const sellOk = xau.arah === 'TURUN' && dxy.arah === 'NAIK' && ['NAIK', 'NETRAL'].includes(tnx.arah) && ['TURUN', 'NETRAL'].includes(ief.arah) && (tnx.arah === 'NAIK' || ief.arah === 'TURUN');
+      const marketQuiet = !isMarketBusy || xau.vol < 0.05;
 
       if ((buyOk || sellOk) && marketQuiet) {
         sig.innerText = 'SEPI';
-        resBox.innerText = !isMarketBusy
-          ? 'TAHAN: Sinyal Muncul di Sesi Sepi (Rawan Fake)'
-          : 'TAHAN: Volatilitas Tipis / Sideways (' + xau.vol.toFixed(2) + '%)';
+        resBox.innerText = !isMarketBusy ? 'TAHAN: Sinyal Muncul di Sesi Sepi (Rawan Fake)' : 'TAHAN: Volatilitas Tipis / Sideways (' + xau.vol.toFixed(2) + '%)';
         resBox.style.background = '#3a2e18'; resBox.style.color = '#ffb300';
       } else if (buyOk) {
-        sig.innerText = 'BUY ▲'; sig.classList.add('sig-buy');
-        xauBox.classList.add('glow-buy');
+        sig.innerText = 'BUY ▲'; sig.classList.add('sig-buy'); xauBox.classList.add('glow-buy');
         resBox.innerText = 'AUTO SINYAL: CENDERUNG BUY ▲ (Volatilitas Ok)'; resBox.style.background = '#089981'; resBox.style.color = '#fff';
       } else if (sellOk) {
-        sig.innerText = 'SELL ▼'; sig.classList.add('sig-sell');
-        xauBox.classList.add('glow-sell');
+        sig.innerText = 'SELL ▼'; sig.classList.add('sig-sell'); xauBox.classList.add('glow-sell');
         resBox.innerText = 'AUTO SINYAL: CENDERUNG SELL ▼ (Volatilitas Ok)'; resBox.style.background = '#f23645'; resBox.style.color = '#fff';
       } else {
         sig.innerText = 'WAIT';
@@ -442,21 +370,19 @@
     setInterval(scanAutoKorelasi, 60000);
 
     function closeExtra() {
-      activeExtra = null;
-      resetZoom();
+      activeExtra = null; resetZoom();
+      document.getElementById('info-modal').style.display = 'none'; document.getElementById('btn-info').classList.remove('tool-on');
       const panel = document.getElementById('panel-extra');
       document.getElementById('btn-home').classList.remove('inactive');
-      document.getElementById('btn-news').classList.remove('tool-on');
-      document.getElementById('btn-pwr').classList.remove('tool-on');
-      panel.classList.remove('pwr-grid');
-      panel.style.display = 'none';
-      panel.innerHTML = '';
+      document.getElementById('btn-news').classList.remove('tool-on'); document.getElementById('btn-pwr').classList.remove('tool-on');
+      panel.classList.remove('pwr-grid'); panel.style.display = 'none'; panel.innerHTML = '';
       document.getElementById('main-charts').style.display = 'grid';
     }
 
     function openExtra(type) {
       if (activeExtra === type) { closeExtra(); return; }
       activeExtra = type;
+      document.getElementById('info-modal').style.display = 'none'; document.getElementById('btn-info').classList.remove('tool-on');
       const panel = document.getElementById('panel-extra');
       document.getElementById('btn-home').classList.add('inactive');
       document.getElementById('btn-news').classList.toggle('tool-on', type === 'news');
@@ -464,95 +390,38 @@
       document.getElementById('main-charts').style.display = 'none';
 
       if (type === 'news') {
-        panel.classList.remove('pwr-grid');
-        panel.style.display = 'block';
-        panel.innerHTML = '';
-        injectWidget(panel, 'embed-widget-events.js', {
-          "colorTheme": "dark", "isTransparent": false, "width": "100%", "height": "100%",
-          "locale": "id", "importanceFilter": "0,1", "countryFilter": "us"
-        });
+        panel.classList.remove('pwr-grid'); panel.style.display = 'block'; panel.innerHTML = '';
+        injectWidget(panel, 'embed-widget-events.js', { "colorTheme": "dark", "isTransparent": false, "width": "100%", "height": "100%", "locale": "id", "importanceFilter": "0,1", "countryFilter": "us" });
       } else if (type === 'pwr') {
-        panel.style.display = 'grid';
-        renderQuadPower();
+        panel.style.display = 'grid'; renderQuadPower();
       }
     }
 
     function renderQuadPower() {
       const panel = document.getElementById('panel-extra');
       panel.classList.add('pwr-grid');
-      panel.innerHTML = '<div id="pwr-xau" class="pwr-box"><span class="pwr-badge">XAUUSD (M15)</span></div>' +
-                        '<div id="pwr-oil" class="pwr-box"><span class="pwr-badge">USOIL (M15)</span></div>' +
-                        '<div id="pwr-dxy" class="pwr-box"><span class="pwr-badge">DXY (M15)</span></div>' +
-                        '<div id="pwr-us10y" class="pwr-box"><span class="pwr-badge">US10Y / IEF (M15)</span></div>';
-      const pairs = [
-        { id: 'pwr-xau', sym: 'OANDA:XAUUSD' },
-        { id: 'pwr-oil', sym: 'TVC:USOIL' },
-        { id: 'pwr-dxy', sym: 'TVC:DXY' },
-        { id: 'pwr-us10y', sym: 'NASDAQ:IEF' }
-      ];
-      pairs.forEach(item => {
-        injectWidget(document.getElementById(item.id), 'embed-widget-technical-analysis.js', {
-          "interval": "15m", "width": "100%", "isTransparent": false, "height": "100%",
-          "symbol": item.sym, "showIntervalTabs": false, "displayMode": "single", "locale": "id", "colorTheme": "dark"
-        });
+      panel.innerHTML = '<div id="pwr-xau" class="pwr-box"><span class="pwr-badge">XAUUSD (M15)</span></div><div id="pwr-oil" class="pwr-box"><span class="pwr-badge">USOIL (M15)</span></div><div id="pwr-dxy" class="pwr-box"><span class="pwr-badge">DXY (M15)</span></div><div id="pwr-us10y" class="pwr-box"><span class="pwr-badge">US10Y / IEF (M15)</span></div>';
+      [{ id: 'pwr-xau', sym: 'OANDA:XAUUSD' }, { id: 'pwr-oil', sym: 'TVC:USOIL' }, { id: 'pwr-dxy', sym: 'TVC:DXY' }, { id: 'pwr-us10y', sym: 'NASDAQ:IEF' }].forEach(item => {
+        injectWidget(document.getElementById(item.id), 'embed-widget-technical-analysis.js', { "interval": "15m", "width": "100%", "isTransparent": false, "height": "100%", "symbol": item.sym, "showIntervalTabs": false, "displayMode": "single", "locale": "id", "colorTheme": "dark" });
       });
     }
 
     function injectWidget(targetEl, scriptFile, configObj) {
-      const wrap = document.createElement('div');
-      wrap.className = 'tradingview-widget-container';
-      wrap.style.width = '100%'; wrap.style.height = '100%';
-      const inner = document.createElement('div');
-      inner.className = 'tradingview-widget-container__widget';
-      inner.style.width = '100%'; inner.style.height = '100%';
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.src = baseWidgetScript + scriptFile;
-      script.async = true;
-      script.innerHTML = JSON.stringify(configObj);
-      wrap.appendChild(inner); wrap.appendChild(script);
-      targetEl.appendChild(wrap);
+      const wrap = document.createElement('div'); wrap.className = 'tradingview-widget-container'; wrap.style.width = '100%'; wrap.style.height = '100%';
+      const inner = document.createElement('div'); inner.className = 'tradingview-widget-container__widget'; inner.style.width = '100%'; inner.style.height = '100%';
+      const script = document.createElement('script'); script.type = 'text/javascript'; script.src = baseWidgetScript + scriptFile; script.async = true; script.innerHTML = JSON.stringify(configObj);
+      wrap.appendChild(inner); wrap.appendChild(script); targetEl.appendChild(wrap);
     }
 
     function loadTicker() {
-      injectWidget(document.getElementById('ticker-bar'), 'embed-widget-ticker-tape.js', {
-        "symbols": [
-          { "proName": "OANDA:XAUUSD", "title": "XAU/USD" },
-          { "proName": "TVC:USOIL", "title": "USOIL" },
-          { "proName": "CAPITALCOM:DXY", "title": "DXY" },
-          { "proName": "NASDAQ:IEF", "title": "10Y (IEF)" }
-        ],
-        "showSymbolLogo": false, "isTransparent": true, "displayMode": "regular", "colorTheme": "dark", "locale": "id"
-      });
+      injectWidget(document.getElementById('ticker-bar'), 'embed-widget-ticker-tape.js', { "symbols": [{ "proName": "OANDA:XAUUSD", "title": "XAU/USD" }, { "proName": "TVC:USOIL", "title": "USOIL" }, { "proName": "CAPITALCOM:DXY", "title": "DXY" }, { "proName": "NASDAQ:IEF", "title": "10Y (IEF)" }], "showSymbolLogo": false, "isTransparent": true, "displayMode": "regular", "colorTheme": "dark", "locale": "id" });
     }
 
     function loadQuadCharts() {
-      const tvScript = document.createElement('script');
-      tvScript.src = tvJsUrl;
+      const tvScript = document.createElement('script'); tvScript.src = tvJsUrl;
       tvScript.onload = () => {
-        const charts = [
-          { id: 'tv-xau', sym: 'OANDA:XAUUSD' },
-          { id: 'tv-oil', sym: 'TVC:USOIL' },
-          { id: 'tv-dxy', sym: 'CAPITALCOM:DXY' },
-          { id: 'tv-ief', sym: 'NASDAQ:IEF' }
-        ];
-        charts.forEach(c => {
-          new TradingView.widget({
-            "autosize": true,
-            "symbol": c.sym,
-            "interval": "15",
-            "timezone": "Asia/Jakarta",
-            "theme": "dark",
-            "style": "1",
-            "locale": "id",
-            "hide_top_toolbar": true,
-            "hide_side_toolbar": true,
-            "hide_legend": true,
-            "allow_symbol_change": false,
-            "save_image": false,
-            "container_id": c.id,
-            "studies": [{ "id": "MAExp@tv-basicstudies", "inputs": { "length": 9 } }]
-          });
+        [{ id: 'tv-xau', sym: 'OANDA:XAUUSD' }, { id: 'tv-oil', sym: 'TVC:USOIL' }, { id: 'tv-dxy', sym: 'CAPITALCOM:DXY' }, { id: 'tv-ief', sym: 'NASDAQ:IEF' }].forEach(c => {
+          new TradingView.widget({ "autosize": true, "symbol": c.sym, "interval": "15", "timezone": "Asia/Jakarta", "theme": "dark", "style": "1", "locale": "id", "hide_top_toolbar": true, "hide_side_toolbar": true, "hide_legend": true, "allow_symbol_change": false, "save_image": false, "container_id": c.id, "studies": [{ "id": "MAExp@tv-basicstudies", "inputs": { "length": 9 } }] });
         });
       };
       document.head.appendChild(tvScript);
