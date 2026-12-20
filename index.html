@@ -121,10 +121,15 @@
     <button style="width:100%;margin-top:6px;padding:6px;background:#2962ff;color:#fff;border:none;" onclick="scanAutoKorelasi()">↻ Refresh Data Sekarang</button>
   </div>
 
+  <!-- Baris Atas: XAUUSD & USOIL | Baris Bawah: DXY & 10Y (IEF) Sejajar -->
   <div id="main-charts" class="grid-container">
     <div class="chart-box">
       <span class="chart-label" style="color:#ffd54f;">XAUUSD</span>
       <iframe id="tv-xau"></iframe>
+    </div>
+    <div class="chart-box">
+      <span class="chart-label" style="color:#ff8a65;">USOIL</span>
+      <iframe id="tv-oil"></iframe>
     </div>
     <div class="chart-box">
       <span class="chart-label" style="color:#4fc3f7;">DXY</span>
@@ -133,10 +138,6 @@
     <div class="chart-box">
       <span class="chart-label" style="color:#81c784;">10Y (IEF)</span>
       <iframe id="tv-ief"></iframe>
-    </div>
-    <div class="chart-box">
-      <span class="chart-label" style="color:#ff8a65;">USOIL</span>
-      <iframe id="tv-oil"></iframe>
     </div>
   </div>
 
@@ -376,9 +377,9 @@
       injectWidget(document.getElementById('ticker-bar'), 'embed-widget-ticker-tape.js', {
         "symbols": [
           { "proName": "OANDA:XAUUSD", "title": "XAU/USD" },
+          { "proName": "TVC:USOIL", "title": "USOIL" },
           { "proName": "CAPITALCOM:DXY", "title": "DXY" },
-          { "proName": "NASDAQ:IEF", "title": "10Y (IEF)" },
-          { "proName": "TVC:USOIL", "title": "USOIL" }
+          { "proName": "NASDAQ:IEF", "title": "10Y (IEF)" }
         ],
         "showSymbolLogo": false, "isTransparent": true, "displayMode": "regular", "colorTheme": "dark", "locale": "id"
       });
@@ -387,9 +388,9 @@
     function loadQuadCharts() {
       const params = '&interval=15&hidesidetoolbar=1&hidetoptoolbar=1&symboledit=0&saveimage=0&theme=dark&style=1&timezone=Asia%2FJakarta&locale=id';
       document.getElementById('tv-xau').src = baseChart + '?symbol=OANDA%3AXAUUSD' + params;
+      document.getElementById('tv-oil').src = baseChart + '?symbol=TVC%3AUSOIL' + params;
       document.getElementById('tv-dxy').src = baseChart + '?symbol=CAPITALCOM%3ADXY' + params;
       document.getElementById('tv-ief').src = baseChart + '?symbol=NASDAQ%3AIEF' + params;
-      document.getElementById('tv-oil').src = baseChart + '?symbol=TVC%3AUSOIL' + params;
     }
 
     loadQuadCharts();
