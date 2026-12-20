@@ -3,112 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Auto Korelasi M15 - 4 Chart Grid</title>
+  <title>Auto Korelasi M15 - Pro Terminal</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; background: #131722; overflow: hidden; font-family: sans-serif; }
+    html, body { width: 100%; height: 100%; background: #0d1017; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    
     .header {
       display: flex; align-items: center; justify-content: space-between; gap: 4px;
-      height: 36px; padding: 0 8px; background: #1e222d;
-      border-bottom: 1px solid #2a2e39; width: 100%;
+      height: 36px; padding: 0 8px; background: #161a25;
+      border-bottom: 1px solid #262b38; width: 100%;
     }
     .header-left, .header-right { display: flex; align-items: center; gap: 5px; }
+    
     button {
-      background: #2a2e39; color: #d1d4dc; border: 1px solid #363a45;
-      padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold;
-      cursor: pointer; white-space: nowrap;
+      background: #232836; color: #c5c9d6; border: 1px solid #32384a;
+      padding: 4px 8px; border-radius: 5px; font-size: 10px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
     }
-    button.tool-on { background: #f57c00; color: #ffffff; border-color: #f57c00; }
+    button:active { transform: scale(0.95); }
+    button.tool-on { background: #f57c00; color: #ffffff; border-color: #ff9800; box-shadow: 0 0 8px rgba(245, 124, 0, 0.4); }
+    
     .btn-home {
-      background: #2962ff; color: #ffffff; border: 1px solid #2962ff;
-      padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold;
-      cursor: pointer; white-space: nowrap;
+      background: linear-gradient(135deg, #2962ff, #1e4bd8); color: #ffffff; border: 1px solid #3d73ff;
+      padding: 4px 9px; border-radius: 5px; font-size: 10px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; box-shadow: 0 2px 6px rgba(41, 98, 255, 0.35);
     }
     .btn-home.inactive {
-      background: #2a2e39; color: #d1d4dc; border-color: #363a45;
+      background: #232836; color: #c5c9d6; border-color: #32384a; box-shadow: none;
     }
-    @keyframes blinkBuy { 0%, 100% { background: #00c853; color: #000; box-shadow: 0 0 8px #00c853; } 50% { background: #1b5e20; color: #fff; box-shadow: none; } }
-    @keyframes blinkSell { 0%, 100% { background: #ff1744; color: #fff; box-shadow: 0 0 8px #ff1744; } 50% { background: #7f0000; color: #ffcdd2; box-shadow: none; } }
+
+    @keyframes blinkBuy { 0%, 100% { background: #00e676; color: #052212; box-shadow: 0 0 10px rgba(0, 230, 118, 0.8); } 50% { background: #1b5e20; color: #fff; box-shadow: none; } }
+    @keyframes blinkSell { 0%, 100% { background: #ff1744; color: #fff; box-shadow: 0 0 10px rgba(255, 23, 68, 0.8); } 50% { background: #7f0000; color: #ffcdd2; box-shadow: none; } }
+    
     #sig-badge {
-      font-size: 10px; font-weight: bold; padding: 4px 8px; border-radius: 3px;
-      background: #363a45; color: #ffb300; border: 1px solid #5d4037; cursor: pointer;
+      font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 12px;
+      background: #262b38; color: #ffb300; border: 1px solid #4a3f28; cursor: pointer;
+      letter-spacing: 0.4px;
     }
-    #sig-badge.sig-buy { animation: blinkBuy 1s infinite; border-color: #00e676; }
-    #sig-badge.sig-sell { animation: blinkSell 1s infinite; border-color: #ff5252; }
+    #sig-badge.sig-buy { animation: blinkBuy 1.1s infinite; border-color: #00e676; }
+    #sig-badge.sig-sell { animation: blinkSell 1.1s infinite; border-color: #ff5252; }
+
     .sub-bar {
       display: flex; align-items: center; width: 100%; height: 34px;
-      background: #131722; border-bottom: 1px solid #2a2e39; overflow: hidden;
+      background: #10131c; border-bottom: 1px solid #262b38; overflow: hidden;
     }
     .ticker-wrap { flex: 1; height: 34px; overflow: hidden; position: relative; }
     #ticker-bar { width: 125%; height: 44px; transform: scale(0.8); transform-origin: top left; }
     .status-wrap {
-      display: flex; align-items: center; gap: 4px; height: 100%;
-      padding: 0 6px; background: #1e222d; border-left: 1px solid #2a2e39; flex-shrink: 0; z-index: 5;
+      display: flex; align-items: center; gap: 5px; height: 100%;
+      padding: 0 8px; background: #161a25; border-left: 1px solid #262b38; flex-shrink: 0; z-index: 5;
     }
     #session-badge {
-      font-size: 8.5px; font-weight: bold; padding: 2px 4px; border-radius: 3px;
-      background: #2a2e39; color: #b2b5be; border: 1px solid #363a45; white-space: nowrap;
+      font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 10px;
+      background: #232836; color: #b2b5be; border: 1px solid #32384a; white-space: nowrap;
     }
-    #clock { color: #00e676; font-family: monospace; font-size: 10px; font-weight: bold; white-space: nowrap; }
+    #clock { color: #00e676; font-family: monospace; font-size: 10.5px; font-weight: bold; white-space: nowrap; }
+
+    /* Grid 4 Chart + Efek Glow Saat Sinyal Aktif */
     .grid-container {
       display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-      gap: 2px; width: 100%; height: calc(100% - 70px); background: #2a2e39;
+      gap: 3px; padding: 2px; width: 100%; height: calc(100% - 70px); background: #1d222e;
     }
-    .chart-box { position: relative; width: 100%; height: 100%; background: #131722; overflow: hidden; }
-    
-    /* Label Bisa Diklik untuk Zoom */
+    .chart-box {
+      position: relative; width: 100%; height: 100%; background: #131722;
+      overflow: hidden; border-radius: 4px; border: 1px solid #2a3040;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .chart-box.glow-buy {
+      border: 1.5px solid #00e676 !important;
+      box-shadow: inset 0 0 14px rgba(0, 230, 118, 0.25);
+    }
+    .chart-box.glow-sell {
+      border: 1.5px solid #ff1744 !important;
+      box-shadow: inset 0 0 14px rgba(255, 23, 68, 0.28);
+    }
+
+    /* Label Pair dengan Aksen Garis Warna */
     .chart-label {
-      position: absolute; top: 4px; left: 6px; z-index: 10;
-      background: rgba(19, 23, 34, 0.9); color: #ffffff;
-      border: 1px solid #434651; padding: 3px 7px; border-radius: 4px;
-      font-size: 9.5px; font-weight: bold; cursor: pointer;
+      position: absolute; top: 5px; left: 6px; z-index: 10;
+      background: rgba(16, 20, 30, 0.88); backdrop-filter: blur(4px);
+      color: #ffffff; border: 1px solid #363c4e;
+      padding: 3px 8px; border-radius: 4px;
+      font-size: 9.5px; font-weight: 700; cursor: pointer;
       display: flex; align-items: center; gap: 4px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
     }
+    .lbl-xau { border-bottom: 2px solid #ffd54f; color: #ffd54f; }
+    .lbl-oil { border-bottom: 2px solid #ff8a65; color: #ff8a65; }
+    .lbl-dxy { border-bottom: 2px solid #4fc3f7; color: #4fc3f7; }
+    .lbl-ief { border-bottom: 2px solid #81c784; color: #81c784; }
     .chart-label:active { transform: scale(0.95); }
 
     /* Mode Zoom 1 Chart Layar Penuh */
-    .grid-container.zoom-mode {
-      display: block;
-    }
-    .grid-container.zoom-mode .chart-box {
-      display: none;
-    }
-    .grid-container.zoom-mode .chart-box.zoomed {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    .grid-container.zoom-mode .chart-box.zoomed .chart-label {
-      border-color: #2962ff;
-      background: #1e222d;
-    }
+    .grid-container.zoom-mode { display: block; }
+    .grid-container.zoom-mode .chart-box { display: none; }
+    .grid-container.zoom-mode .chart-box.zoomed { display: block; width: 100%; height: 100%; }
 
     #panel-extra { display: none; width: 100%; height: calc(100% - 70px); background: #131722; overflow-y: auto; }
     #panel-extra.pwr-grid {
       display: grid; grid-template-columns: 1fr 1fr;
-      grid-auto-rows: minmax(220px, 1fr); gap: 2px; background: #2a2e39;
+      grid-auto-rows: minmax(220px, 1fr); gap: 3px; padding: 2px; background: #1d222e;
     }
-    .pwr-box { width: 100%; height: 100%; position: relative; background: #131722; overflow: hidden; }
+    .pwr-box { width: 100%; height: 100%; position: relative; background: #131722; overflow: hidden; border-radius: 4px; border: 1px solid #2a3040; }
     .pwr-badge {
-      position: absolute; top: 4px; left: 6px; z-index: 10;
-      background: rgba(30, 34, 45, 0.9); color: #f0b90b;
-      border: 1px solid #363a45; padding: 2px 5px; border-radius: 3px;
+      position: absolute; top: 5px; left: 6px; z-index: 10;
+      background: rgba(22, 26, 37, 0.92); color: #f0b90b;
+      border: 1px solid #363c4e; padding: 2px 6px; border-radius: 4px;
       font-size: 9px; font-weight: bold; pointer-events: none;
     }
+
+    /* Pop-up Modal Glassmorphism */
     #chk-modal {
-      display: none; position: fixed; top: 74px; left: 50%; transform: translateX(-50%);
-      width: 92%; max-width: 340px; background: #1e222d; border: 1px solid #363a45;
-      border-radius: 8px; padding: 12px; z-index: 999; color: #d1d4dc;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.85); font-size: 11px;
+      display: none; position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      width: 92%; max-width: 345px;
+      background: rgba(24, 29, 41, 0.95); backdrop-filter: blur(10px);
+      border: 1px solid #3a4256; border-radius: 10px; padding: 12px; z-index: 999; color: #e0e3eb;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.85); font-size: 11px;
     }
-    .chk-title { font-weight: bold; font-size: 12px; color: #fff; margin-bottom: 8px; display: flex; justify-content: space-between; }
-    .chk-auto { background: #131722; padding: 6px 8px; border-radius: 4px; margin-bottom: 8px; border: 1px solid #2a2e39; font-size: 10px; line-height: 1.5; }
-    .data-row { display: flex; justify-content: space-between; padding: 5px 6px; border-bottom: 1px solid #2a2e39; font-size: 10.5px; }
-    .tag-up { color: #00e676; font-weight: bold; }
-    .tag-dn { color: #ff5252; font-weight: bold; }
-    .tag-nt { color: #ffb300; font-weight: bold; }
-    #chk-result { text-align: center; padding: 7px; border-radius: 4px; font-weight: bold; margin-top: 8px; background: #2a2e39; color: #ffb300; }
+    .chk-title { font-weight: 700; font-size: 12px; color: #fff; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .chk-auto { background: #111520; padding: 7px 9px; border-radius: 6px; margin-bottom: 8px; border: 1px solid #282f40; font-size: 10px; line-height: 1.5; }
+    .data-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 6px; border-bottom: 1px solid #262c3d; font-size: 10.5px; }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: #ffb300; }
+    .dot-up { background: #00e676; box-shadow: 0 0 6px #00e676; }
+    .dot-dn { background: #ff5252; box-shadow: 0 0 6px #ff5252; }
+    .tag-up { color: #00e676; font-weight: 700; }
+    .tag-dn { color: #ff5252; font-weight: 700; }
+    .tag-nt { color: #ffb300; font-weight: 700; }
+    #chk-result { text-align: center; padding: 8px; border-radius: 6px; font-weight: 700; margin-top: 9px; background: #262c3d; color: #ffb300; letter-spacing: 0.3px; }
     iframe { width: 100%; height: 100%; border: none; display: block; }
   </style>
 </head>
@@ -134,32 +155,35 @@
   </div>
 
   <div id="chk-modal">
-    <div class="chk-title"><span>Auto Korelasi M15 (Live)</span><span style="cursor:pointer;color:#ef5350;" onclick="toggleChk()">✕</span></div>
+    <div class="chk-title">
+      <span>⚡ Auto Korelasi M15 (EMA 9)</span>
+      <span style="cursor:pointer;color:#ff5252;font-size:13px;padding:0 4px;" onclick="toggleChk()">✕</span>
+    </div>
     <div id="chk-auto-info" class="chk-auto">Mendeteksi sesi...</div>
-    <div class="data-row"><span>1. XAU (GC=F / Spot)</span><span id="val-xau">Memuat...</span></div>
-    <div class="data-row"><span>2. DXY (DX-Y.NYB)</span><span id="val-dxy">Memuat...</span></div>
+    <div class="data-row"><span>1. XAU (Gold)</span><span id="val-xau">Memuat...</span></div>
+    <div class="data-row"><span>2. DXY (Dollar)</span><span id="val-dxy">Memuat...</span></div>
     <div class="data-row"><span>3. 10Y Yield (^TNX)</span><span id="val-tnx">Memuat...</span></div>
     <div class="data-row"><span>4. 10Y ETF (IEF)</span><span id="val-ief">Memuat...</span></div>
     <div id="chk-result">MENGANALISA DATA M15...</div>
-    <button style="width:100%;margin-top:6px;padding:6px;background:#2962ff;color:#fff;border:none;" onclick="scanAutoKorelasi()">↻ Refresh Data Sekarang</button>
+    <button style="width:100%;margin-top:8px;padding:7px;background:linear-gradient(135deg,#2962ff,#1e4bd8);color:#fff;border:none;border-radius:6px;" onclick="scanAutoKorelasi()">↻ Refresh Data Sekarang</button>
   </div>
 
   <!-- Baris Atas: XAUUSD & USOIL | Baris Bawah: DXY & 10Y (IEF) Sejajar -->
   <div id="main-charts" class="grid-container">
     <div id="box-xau" class="chart-box">
-      <span class="chart-label" style="color:#ffd54f;" onclick="toggleZoom('box-xau', this, 'XAUUSD')">XAUUSD ⤢</span>
+      <span class="chart-label lbl-xau" onclick="toggleZoom('box-xau', this, 'XAUUSD')">XAUUSD ⤢</span>
       <iframe id="tv-xau"></iframe>
     </div>
     <div id="box-oil" class="chart-box">
-      <span class="chart-label" style="color:#ff8a65;" onclick="toggleZoom('box-oil', this, 'USOIL')">USOIL ⤢</span>
+      <span class="chart-label lbl-oil" onclick="toggleZoom('box-oil', this, 'USOIL')">USOIL ⤢</span>
       <iframe id="tv-oil"></iframe>
     </div>
     <div id="box-dxy" class="chart-box">
-      <span class="chart-label" style="color:#4fc3f7;" onclick="toggleZoom('box-dxy', this, 'DXY')">DXY ⤢</span>
+      <span class="chart-label lbl-dxy" onclick="toggleZoom('box-dxy', this, 'DXY')">DXY ⤢</span>
       <iframe id="tv-dxy"></iframe>
     </div>
     <div id="box-ief" class="chart-box">
-      <span class="chart-label" style="color:#81c784;" onclick="toggleZoom('box-ief', this, '10Y (IEF)')">10Y (IEF) ⤢</span>
+      <span class="chart-label lbl-ief" onclick="toggleZoom('box-ief', this, '10Y (IEF)')">10Y (IEF) ⤢</span>
       <iframe id="tv-ief"></iframe>
     </div>
   </div>
@@ -216,7 +240,7 @@
       let sesText = 'ASIA';
       let sesOk = false;
       if ((day === 6 && hour >= 5) || day === 0 || (day === 1 && hour < 5)) {
-        sesText = 'TUTUP'; badge.style.color = '#ef5350'; badge.style.borderColor = '#ef5350';
+        sesText = 'TUTUP'; badge.style.color = '#ff5252'; badge.style.borderColor = '#ff5252';
       } else if (hour >= 19 && hour < 23) {
         sesText = 'LDN+NY'; sesOk = true; badge.style.color = '#ff9800'; badge.style.borderColor = '#ff9800';
       } else if (hour >= 14 && hour < 19) {
@@ -224,7 +248,7 @@
       } else if (hour >= 23 || hour < 4) {
         sesText = 'NEW YORK'; sesOk = true; badge.style.color = '#00e676'; badge.style.borderColor = '#00e676';
       } else {
-        badge.style.color = '#b2b5be'; badge.style.borderColor = '#363a45';
+        badge.style.color = '#b2b5be'; badge.style.borderColor = '#32384a';
       }
       badge.innerText = sesText;
 
@@ -304,17 +328,18 @@
     function renderVal(elId, data) {
       const el = document.getElementById(elId);
       if (data.arah === 'NAIK') {
-        el.innerHTML = `<span class="tag-up">${data.harga} (NAIK ▲ +${data.pct}%)</span>`;
+        el.innerHTML = `<span class="tag-up"><span class="dot dot-up"></span>${data.harga} (NAIK ▲ +${data.pct}%)</span>`;
       } else if (data.arah === 'TURUN') {
-        el.innerHTML = `<span class="tag-dn">${data.harga} (TURUN ▼ ${data.pct}%)</span>`;
+        el.innerHTML = `<span class="tag-dn"><span class="dot dot-dn"></span>${data.harga} (TURUN ▼ ${data.pct}%)</span>`;
       } else {
-        el.innerHTML = `<span class="tag-nt">${data.harga} (${data.arah})</span>`;
+        el.innerHTML = `<span class="tag-nt"><span class="dot"></span>${data.harga} (${data.arah})</span>`;
       }
     }
 
     async function scanAutoKorelasi() {
       const sig = document.getElementById('sig-badge');
       const resBox = document.getElementById('chk-result');
+      const xauBox = document.getElementById('box-xau');
       resBox.innerText = 'MEMPERBARUI DATA M15...';
 
       const [xau, dxy, tnx, ief] = await Promise.all([
@@ -330,6 +355,8 @@
       renderVal('val-ief', ief);
 
       sig.className = '';
+      xauBox.classList.remove('glow-buy', 'glow-sell');
+
       const buyOk = xau.arah === 'NAIK' && dxy.arah === 'TURUN' &&
                     ['TURUN', 'NETRAL'].includes(tnx.arah) &&
                     ['NAIK', 'NETRAL'].includes(ief.arah) &&
@@ -341,14 +368,16 @@
                      (tnx.arah === 'NAIK' || ief.arah === 'TURUN');
 
       if (buyOk) {
-        sig.innerText = 'BUY'; sig.classList.add('sig-buy');
+        sig.innerText = 'BUY ▲'; sig.classList.add('sig-buy');
+        xauBox.classList.add('glow-buy');
         resBox.innerText = 'AUTO SINYAL: CENDERUNG BUY ▲'; resBox.style.background = '#089981'; resBox.style.color = '#fff';
       } else if (sellOk) {
-        sig.innerText = 'SELL'; sig.classList.add('sig-sell');
+        sig.innerText = 'SELL ▼'; sig.classList.add('sig-sell');
+        xauBox.classList.add('glow-sell');
         resBox.innerText = 'AUTO SINYAL: CENDERUNG SELL ▼'; resBox.style.background = '#f23645'; resBox.style.color = '#fff';
       } else {
         sig.innerText = 'WAIT';
-        resBox.innerText = 'STATUS: WAIT (Korelasi Belum Kompak)'; resBox.style.background = '#363a45'; resBox.style.color = '#ffb300';
+        resBox.innerText = 'STATUS: WAIT (Korelasi Belum Kompak)'; resBox.style.background = '#262c3d'; resBox.style.color = '#ffb300';
       }
     }
 
@@ -441,8 +470,11 @@
     }
 
     function loadQuadCharts() {
-      // Menambahkan studies=MAExp@tv-basicstudies (EMA 9) ke dalam chart
-      const studies = encodeURIComponent(JSON.stringify([{ "id": "MAExp@tv-basicstudies", "inputs": { "length": 9 } }]));
+      const studies = encodeURIComponent(JSON.stringify([{
+        "id": "MAExp@tv-basicstudies",
+        "inputs": { "length": 9 },
+        "styles": { "plot_0": { "color": "#ffd54f", "linewidth": 2 } }
+      }]));
       const params = '&interval=15&hidesidetoolbar=1&hidetoptoolbar=1&symboledit=0&saveimage=0&theme=dark&style=1&timezone=Asia%2FJakarta&locale=id&studies=' + studies;
       document.getElementById('tv-xau').src = baseChart + '?symbol=OANDA%3AXAUUSD' + params;
       document.getElementById('tv-oil').src = baseChart + '?symbol=TVC%3AUSOIL' + params;
