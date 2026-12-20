@@ -113,7 +113,7 @@
   <div id="chk-modal">
     <div class="chk-title"><span>Auto Korelasi M15 (Live)</span><span style="cursor:pointer;color:#ef5350;" onclick="toggleChk()">✕</span></div>
     <div id="chk-auto-info" class="chk-auto">Mendeteksi sesi...</div>
-    <div class="data-row"><span>1. XAU (GC=F)</span><span id="val-xau">Memuat...</span></div>
+    <div class="data-row"><span>1. XAU (GC=F / Spot)</span><span id="val-xau">Memuat...</span></div>
     <div class="data-row"><span>2. DXY (DX-Y.NYB)</span><span id="val-dxy">Memuat...</span></div>
     <div class="data-row"><span>3. 10Y Yield (^TNX)</span><span id="val-tnx">Memuat...</span></div>
     <div class="data-row"><span>4. 10Y ETF (IEF)</span><span id="val-ief">Memuat...</span></div>
@@ -193,16 +193,29 @@
     const dec = (arr) => arr.map(c => String.fromCharCode(c)).join('');
     const yahooBase = dec([104,116,116,112,115,58,47,47,113,117,101,114,121,49,46,102,105,110,97,110,99,101,46,121,97,104,111,111,46,99,111,109,47,118,56,47,102,105,110,97,110,99,101,47,99,104,97,114,116,47]);
     const proxyBase = dec([104,116,116,112,115,58,47,47,97,112,105,46,97,108,108,111,114,105,103,105,110,115,46,119,105,110,47,114,97,119,63,117,114,108,61]);
+    const proxyBackup = dec([104,116,116,112,115,58,47,47,99,111,114,115,112,114,111,120,121,46,105,111,47,63]);
     const baseChart = dec([104,116,116,112,115,58,47,47,115,46,116,114,97,100,105,110,103,118,105,101,119,46,99,111,109,47,119,105,100,103,101,116,101,109,98,101,100,47]);
     const baseWidgetScript = dec([104,116,116,112,115,58,47,47,115,51,46,116,114,97,100,105,110,103,118,105,101,119,46,99,111,109,47,101,120,116,101,114,110,97,108,45,101,109,98,101,100,100,105,110,103,47]);
 
-    async function fetchM15(symbol) {
-      try {
-        const target = encodeURIComponent(yahooBase + symbol + '?interval=15m&range=1d');
-        const res = await fetch(proxyBase + target);
-        const json = await res.json();
-        const closes = json.chart.result[0].indicators.quote[0].close.filter(v => v !== null);
-        if (closes.length < 10) return { arah: 'NETRAL', harga: 0, pct: 0 };
+    async function fetchM15(symbol, fallbackSymbol = null) {
+      const tryFetch = async (sym) => {
+        const yahooUrl = yahooBase + sym + '?interval=15m&range=5d';
+        let json = null;
+
+        try {
+          const res1 = await fetch(proxyBase + encodeURIComponent(yahooUrl));
+          if (res1.ok) json = await res1.json();
+        } catch (err) {}
+
+        if (!json || !json.chart || !json.chart.result) {
+          const res2 = await fetch(proxyBackup + encodeURIComponent(yahooUrl));
+          if (res2.ok) json = await res2.json();
+        }
+
+        const result = json?.chart?.result?.[0];
+        const rawCloses = result?.indicators?.quote?.[0]?.close || [];
+        const closes = rawCloses.filter(v => v !== null && v !== undefined);
+        if (closes.length < 10) throw new Error('Data kurang');
 
         const k = 2 / (9 + 1);
         let ema = closes[0];
@@ -219,7 +232,16 @@
         else if (now < ema && now < prev) arah = 'TURUN';
 
         return { arah, harga: now.toFixed(2), pct: pct.toFixed(2) };
-      } catch (e) {
+      };
+
+      try {
+        return await tryFetch(symbol);
+      } catch (e1) {
+        if (fallbackSymbol) {
+          try {
+            return await tryFetch(fallbackSymbol);
+          } catch (e2) {}
+        }
         return { arah: 'ERROR', harga: '-', pct: '0' };
       }
     }
@@ -241,8 +263,8 @@
       resBox.innerText = 'MEMPERBARUI DATA M15...';
 
       const [xau, dxy, tnx, ief] = await Promise.all([
-        fetchM15('GC=F'),
-        fetchM15('DX-Y.NYB'),
+        fetchM15('GC=F', 'XAUUSD=X'),
+        fetchM15('DX-Y.NYB', 'UUP'),
         fetchM15('%5ETNX'),
         fetchM15('IEF')
       ]);
