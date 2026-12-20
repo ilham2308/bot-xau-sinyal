@@ -124,10 +124,10 @@
 
   <div id="chk-modal">
     <div class="chk-title">
-      <span>⚡ Auto Korelasi M15 (EMA 9)</span>
+      <span>⚡ Auto Korelasi M15 (EMA 9 + Volatilitas)</span>
       <span style="cursor:pointer;color:#ff5252;font-size:13px;padding:0 4px;" onclick="toggleChk()">✕</span>
     </div>
-    <div id="chk-auto-info" class="chk-auto">Mendeteksi sesi...</div>
+    <div id="chk-auto-info" class="chk-auto">Mendeteksi sesi & tenaga pasar...</div>
     <div class="data-row"><span>1. XAU (Gold)</span><span id="val-xau">Memuat...</span></div>
     <div class="data-row"><span>2. DXY (Dollar)</span><span id="val-dxy">Memuat...</span></div>
     <div class="data-row"><span>3. 10Y Yield (^TNX)</span><span id="val-tnx">Memuat...</span></div>
@@ -138,7 +138,7 @@
 
   <div id="main-charts" class="grid-container">
     <div id="box-xau" class="chart-box">
-      <span class="chart-label lbl-xau" onclick="toggleZoom('box-xau', this, 'XAUUSD')">XAUUSD ⤢</span>
+      <span id="lbl-xau-text" class="chart-label lbl-xau" onclick="toggleZoom('box-xau', this, 'XAUUSD')">XAUUSD ⤢</span>
       <div id="tv-xau" style="width:100%;height:100%;"></div>
     </div>
     <div id="box-oil" class="chart-box">
@@ -159,16 +159,20 @@
   <script>
     let activeExtra = null;
     let zoomedBoxId = null;
+    let isMarketBusy = false;
+    let currentXauLabel = 'XAUUSD';
 
     function resetZoom() {
       zoomedBoxId = null;
       const container = document.getElementById('main-charts');
       container.classList.remove('zoom-mode');
       document.querySelectorAll('.chart-box').forEach(b => b.classList.remove('zoomed'));
-      const labels = { 'box-xau': 'XAUUSD ⤢', 'box-oil': 'USOIL ⤢', 'box-dxy': 'DXY ⤢', 'box-ief': '10Y (IEF) ⤢' };
-      Object.keys(labels).forEach(id => {
+      const xauLbl = document.getElementById('lbl-xau-text');
+      if (xauLbl) xauLbl.innerHTML = currentXauLabel + ' ⤢';
+      const otherLabels = { 'box-oil': 'USOIL ⤢', 'box-dxy': 'DXY ⤢', 'box-ief': '10Y (IEF) ⤢' };
+      Object.keys(otherLabels).forEach(id => {
         const lbl = document.querySelector('#' + id + ' .chart-label');
-        if (lbl) lbl.innerText = labels[id];
+        if (lbl) lbl.innerText = otherLabels[id];
       });
     }
 
@@ -181,7 +185,8 @@
         zoomedBoxId = boxId;
         container.classList.add('zoom-mode');
         document.getElementById(boxId).classList.add('zoomed');
-        labelEl.innerText = pairName + ' ✕ (4 Grid)';
+        const displayName = (boxId === 'box-xau') ? currentXauLabel : pairName;
+        labelEl.innerHTML = displayName + ' ✕ (4 Grid)';
       }
     }
 
@@ -212,13 +217,14 @@
         badge.style.color = '#b2b5be'; badge.style.borderColor = '#32384a';
       }
       badge.innerText = sesText;
+      isMarketBusy = sesOk;
 
       const remSec = 900 - (((min % 15) * 60) + sec);
       const autoEl = document.getElementById('chk-auto-info');
       if (autoEl) {
         autoEl.innerHTML =
-          (sesOk ? '✅' : '⚠️') + ' Sesi Pasar: <b>' + sesText + '</b> | ' +
-          'Sisa Candle M15: <b>' + Math.floor(remSec / 60) + 'm ' + (remSec % 60) + 's</b>';
+          (sesOk ? '✅' : '⚠️') + ' Sesi: <b>' + sesText + '</b> (' + (sesOk ? 'Ramai' : 'Sepi') + ') | ' +
+          'Sisa M15: <b>' + Math.floor(remSec / 60) + 'm ' + (remSec % 60) + 's</b>';
       }
     }
     setInterval(updateClockAndSession, 1000);
@@ -263,11 +269,18 @@
         const prev = closes[closes.length - 2];
         const pct = ((now - prev) / prev) * 100;
 
+        // Hitung rata-rata volatilitas 5 candle terakhir (%)
+        let sumMove = 0;
+        for (let j = closes.length - 5; j < closes.length; j++) {
+          sumMove += Math.abs((closes[j] - closes[j - 1]) / closes[j - 1]) * 100;
+        }
+        const avgVol = sumMove / 5;
+
         let arah = 'NETRAL';
         if (now > ema && now > prev) arah = 'NAIK';
         else if (now < ema && now < prev) arah = 'TURUN';
 
-        return { arah, harga: now.toFixed(2), pct: pct.toFixed(2) };
+        return { arah, harga: now.toFixed(2), pct: pct.toFixed(2), vol: avgVol };
       };
       try {
         return await tryFetch(symbol);
@@ -275,7 +288,7 @@
         if (fallbackSymbol) {
           try { return await tryFetch(fallbackSymbol); } catch (e2) {}
         }
-        return { arah: 'ERROR', harga: '-', pct: '0' };
+        return { arah: 'ERROR', harga: '-', pct: '0', vol: 0 };
       }
     }
     function renderVal(elId, data) {
@@ -293,6 +306,7 @@
       const sig = document.getElementById('sig-badge');
       const resBox = document.getElementById('chk-result');
       const xauBox = document.getElementById('box-xau');
+      const xauLbl = document.getElementById('lbl-xau-text');
       resBox.innerText = 'MEMPERBARUI DATA M15...';
 
       const [xau, dxy, tnx, ief] = await Promise.all([
@@ -307,6 +321,18 @@
       renderVal('val-tnx', tnx);
       renderVal('val-ief', ief);
 
+      // Update Persentase Langsung di Label Chart XAUUSD
+      if (xau.arah === 'NAIK') {
+        currentXauLabel = `XAUUSD <span style="color:#00e676;">+${xau.pct}%</span>`;
+      } else if (xau.arah === 'TURUN') {
+        currentXauLabel = `XAUUSD <span style="color:#ff5252;">${xau.pct}%</span>`;
+      } else {
+        currentXauLabel = 'XAUUSD';
+      }
+      if (xauLbl) {
+        xauLbl.innerHTML = (zoomedBoxId === 'box-xau') ? `${currentXauLabel} ✕ (4 Grid)` : `${currentXauLabel} ⤢`;
+      }
+
       sig.className = '';
       xauBox.classList.remove('glow-buy', 'glow-sell');
 
@@ -320,14 +346,24 @@
                      ['TURUN', 'NETRAL'].includes(ief.arah) &&
                      (tnx.arah === 'NAIK' || ief.arah === 'TURUN');
 
-      if (buyOk) {
+      // Cek apakah pasar sedang sepi (di luar jam ramai atau volatilitas 5 candle < 0.05%)
+      const lowVolatility = xau.vol < 0.05;
+      const marketQuiet = !isMarketBusy || lowVolatility;
+
+      if ((buyOk || sellOk) && marketQuiet) {
+        sig.innerText = 'SEPI';
+        resBox.innerText = !isMarketBusy
+          ? 'TAHAN: Sinyal Muncul di Sesi Sepi (Rawan Fake)'
+          : 'TAHAN: Volatilitas Tipis / Sideways (' + xau.vol.toFixed(2) + '%)';
+        resBox.style.background = '#3a2e18'; resBox.style.color = '#ffb300';
+      } else if (buyOk) {
         sig.innerText = 'BUY ▲'; sig.classList.add('sig-buy');
         xauBox.classList.add('glow-buy');
-        resBox.innerText = 'AUTO SINYAL: CENDERUNG BUY ▲'; resBox.style.background = '#089981'; resBox.style.color = '#fff';
+        resBox.innerText = 'AUTO SINYAL: CENDERUNG BUY ▲ (Volatilitas Ok)'; resBox.style.background = '#089981'; resBox.style.color = '#fff';
       } else if (sellOk) {
         sig.innerText = 'SELL ▼'; sig.classList.add('sig-sell');
         xauBox.classList.add('glow-sell');
-        resBox.innerText = 'AUTO SINYAL: CENDERUNG SELL ▼'; resBox.style.background = '#f23645'; resBox.style.color = '#fff';
+        resBox.innerText = 'AUTO SINYAL: CENDERUNG SELL ▼ (Volatilitas Ok)'; resBox.style.background = '#f23645'; resBox.style.color = '#fff';
       } else {
         sig.innerText = 'WAIT';
         resBox.innerText = 'STATUS: WAIT (Korelasi Belum Kompak)'; resBox.style.background = '#262c3d'; resBox.style.color = '#ffb300';
@@ -447,11 +483,7 @@
             "allow_symbol_change": false,
             "save_image": false,
             "container_id": c.id,
-            "studies": [{ "id": "MAExp@tv-basicstudies", "inputs": { "length": 9 } }],
-            "studies_overrides": {
-              "moving average exponential.plot.color": "#ffd54f",
-              "moving average exponential.plot.linewidth": 2
-            }
+            "studies": [{ "id": "MAExp@tv-basicstudies", "inputs": { "length": 9 } }]
           });
         });
       };
